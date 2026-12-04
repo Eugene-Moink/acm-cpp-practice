@@ -1,8 +1,83 @@
 {
+    // ===== C++ 编译与 IntelliSense =====
     "C_Cpp.default.compilerPath": "D:/TDM-GCC-64/bin/g++.exe",
-    "C_Cpp.errorSquiggles": "disabled",
+    "C_Cpp.errorSquiggles": "enabledIfIncludesResolve",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.default.includePath": [
+        "D:/TDM-GCC-64/include/**",
+        "${workspaceFolder}/**"
+    ],
+    "C_Cpp.autocomplete": "default",
+    "C_Cpp.suggestSnippets": false,
+    // ===== Code Runner =====
     "code-runner.executorMap": {
-        "cpp": "cd $dir && g++ -std=c++17 $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
+        "cpp": "cd $dir && g++ -std=c++17 -O2 -static -pipe $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
     },
-    "python-envs.defaultEnvManager": "ms-python.python:system"
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.showExecutionTime": true,
+    "code-runner.preserveFocus": false,
+    "code-runner.fileDirectoryAsCwd": true,
+    // ===== Python =====
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    // ===== 字体 =====
+    "editor.fontSize": 16,
+    "editor.fontFamily": "'JetBrains Mono', 'Sarasa Mono SC', Consolas, monospace",
+    "editor.fontLigatures": "'calt' on, 'zero' on",
+    "editor.lineHeight": 1.5,
+    "editor.cursorStyle": "line",
+    "editor.cursorBlinking": "smooth",
+    // ===== 编辑体验 =====
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "editor.wordWrap": "off",
+    "editor.minimap.enabled": false,
+    "editor.scrollBeyondLastLine": false,
+    "editor.renderWhitespace": "none",
+    "editor.guides.bracketPairs": "active",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.matchBrackets": "always",
+    "editor.autoClosingBrackets": "always",
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "off"
+    },
+    "editor.parameterHints.enabled": false,
+    "editor.inlayHints.enabled": "off",
+    "editor.stickyScroll.enabled": false,
+    "editor.lineNumbers": "on",
+    "editor.rulers": [
+        120
+    ],
+    "editor.selectionHighlight": false,
+    "editor.occurrencesHighlight": "off",
+    // ===== 格式化 =====
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    // ===== 代码折叠 =====
+    "editor.folding": true,
+    "editor.foldingHighlight": true,
+    "editor.showFoldingControls": "mouseover",
+    // ===== 终端 =====
+    "terminal.integrated.fontFamily": "'JetBrains Mono', monospace",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontLigatures": true,
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "terminal.integrated.scrollback": 10000,
+    // ===== 文件 =====
+    "files.autoSave": "off",
+    "files.eol": "\n",
+    "files.trimTrailingWhitespace": false,
+    // ===== 界面 =====
+    "workbench.statusBar.visible": true,
+    "workbench.sideBar.visible": true,
+    "workbench.activityBar.location": "default",
+    "window.commandCenter": false,
+    "breadcrumbs.enabled": false
 }

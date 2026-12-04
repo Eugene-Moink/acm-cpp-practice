@@ -4,7 +4,8 @@
     python refresh_stats.py            # 打印 markdown 片段
     python refresh_stats.py --json out.json
 
-洛谷接口现在要登录（302 循环），本脚本跳过，洛谷数字需手动填。
+洛谷：接口不需要登录，但首次请求会 302 自跳并要求带上初始化 Cookie（C3VK 等）。
+必须用 CookieJar 建 opener，否则会陷入 302 循环——这就是旧版“接口要登录”的真实原因。
 
 依赖：Python 3.8+ 标准库，无需第三方包。首次运行会缓存 problemset（约 2 MB）到
       %TEMP%\\cf-calib\\problems.json，之后走缓存；加 --refresh 强制重下。
@@ -12,6 +13,7 @@
 
 import argparse
 import collections
+import http.cookiejar
 import json
 import os
 import sys
@@ -21,6 +23,7 @@ import urllib.request
 
 CF_HANDLE = "X_moink"
 AT_HANDLE = "Morgann"
+LUOGU_UID = "1887785"
 CACHE = os.path.join(tempfile.gettempdir(), "cf-calib")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126 Safari/537.36"}
 
@@ -112,7 +115,11 @@ def at_stats():
     out["max_rating"] = max(rated) if rated else None
     out["last5"] = [(h.get("ContestName"), h.get("OldRating"), h.get("NewRating"), h.get("Performance"))
                     for h in hist[-5:]]
-    subs = get_json(f"https://kenkoooo.com/atcoder/atcoder-api/v3/user/submissions?user={AT_HANDLE}&from_second=0")
+    try:
+        subs = get_json(f"https://kenkoooo.com/atcoder/atcoder-api/v3/user/submissions?user={AT_HANDLE}&from_second=0", timeout=30)
+    except Exception as exc:
+        out["submissions_error"] = f"{type(exc).__name__}: {exc}"
+        return out
     ac_problems = {s["problem_id"] for s in subs if s["result"] == "AC"}
     pos = collections.Counter()
     abc = collections.defaultdict(set)
@@ -127,6 +134,26 @@ def at_stats():
     out["pos"] = dict(sorted(pos.items()))
     out["recent_abc"] = {"ABC%d" % n: "".join(sorted(v)) for n, v in sorted(abc.items()) if n >= max(abc) - 11}
     return out
+
+
+def luogu_stats():
+    """洛谷需先收下初始化 Cookie，否则同一 URL 会 302 自跳成循环。"""
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    opener.open(urllib.request.Request("https://www.luogu.com.cn/", headers=UA), timeout=30).read()
+    req = urllib.request.Request(
+        f"https://www.luogu.com.cn/api/user/info/{LUOGU_UID}", headers=UA)
+    user = json.loads(opener.open(req, timeout=30).read().decode("utf-8"))["user"]
+    elo = user.get("elo") or {}
+    stamp = elo.get("time")
+    return {
+        "name": user.get("name"),
+        "elo": user.get("eloValue") or elo.get("rating"),
+        "elo_date": time.strftime("%Y-%m-%d", time.gmtime(stamp)) if stamp else None,
+        "passed": user.get("passedProblemCount"),
+        "submitted": user.get("submittedProblemCount"),
+        "ranking": user.get("ranking"),
+    }
 
 
 def local_recent(repo, days=14):
@@ -166,9 +193,13 @@ def main():
 
     cf = cf_stats(args.refresh)
     at = at_stats()
+    try:
+        lg = luogu_stats()
+    except Exception as exc:
+        lg = {"error": f"{type(exc).__name__}: {exc}"}
     repo = args.repo or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     loc = local_recent(repo, args.days) if os.path.isdir(repo) else None
-    res = {"cf": cf, "at": at, "local": loc, "pulled_at": time.strftime("%Y-%m-%d %H:%M")}
+    res = {"cf": cf, "at": at, "luogu": lg, "local": loc, "pulled_at": time.strftime("%Y-%m-%d %H:%M")}
 
     if args.json:
         json.dump(res, open(args.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -192,11 +223,15 @@ def main():
         print(f"      {m}  新 AC {d['ac']:3d}  一次过 {d['one']:3d}（{d['one'] / d['ac']:.0%}）  ≥1400 {d['ge1400']}")
     print()
     print(f"AT  {at['rating']}（最高 {at['max_rating']}）· {at['contests']} 场（{at['rated']} rated）")
-    print(f"    {at['subs']} 条提交 / {at['ac']} 道 AC；题位 " + " ".join(f"{k}{v}" for k, v in at["pos"].items()))
+    if "subs" in at:
+        print(f"    {at['subs']} 条提交 / {at['ac']} 道 AC；题位 " + " ".join(f"{k}{v}" for k, v in at["pos"].items()))
+    else:
+        print(f"    提交统计未更新：{at.get('submissions_error', 'unknown error')}")
     print("    近 5 场:")
     for name, old, new, perf in at["last5"]:
         print(f"      {old} → {new}  perf {perf}  {str(name)[:56]}")
-    print("    近 12 场 ABC 题位: " + "  ".join(f"{k} {v}" for k, v in at["recent_abc"].items()))
+    if "recent_abc" in at:
+        print("    近 12 场 ABC 题位: " + "  ".join(f"{k} {v}" for k, v in at["recent_abc"].items()))
     print()
     if loc:
         print(f"本地做题（近 {loc['days']} 天改过的 .cpp）：{loc['count']} 道")
@@ -205,7 +240,13 @@ def main():
             print(f"      {d}  [{c}] {name}")
         print("    提示：这里只有文件名，没有官方 rating；新场次的真题通常还没挂分。")
     print()
-    print("洛谷：接口需登录（302），请手动填 ELO / 通过数。")
+    print("洛谷：")
+    if "error" in lg:
+        print(f"    未更新：{lg['error']}")
+    else:
+        print(f"    等级分 {lg['elo']}（{lg['elo_date']} 达成）· 排名 {lg['ranking']}")
+        print(f"    通过 {lg['passed']} 题 / 提交 {lg['submitted']} 题")
+
 
 
 if __name__ == "__main__":

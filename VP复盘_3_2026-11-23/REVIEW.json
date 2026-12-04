@@ -1,0 +1,261 @@
+{
+  "codeFiles": [
+    {
+      "name": "abc044b.cpp",
+      "position": 0
+    },
+    {
+      "name": "272A.cpp",
+      "position": 1
+    },
+    {
+      "name": "1221A.cpp",
+      "position": 2
+    },
+    {
+      "name": "1144C.cpp",
+      "position": 3
+    }
+  ],
+  "match": {
+    "contestId": 2,
+    "countdownSeconds": 0,
+    "createdAt": 1795444932,
+    "durationMinutes": 120,
+    "endedAt": 1795448715,
+    "generalNote": "",
+    "id": 3,
+    "mode": "balanced",
+    "pausedAt": null,
+    "problemSetId": 1,
+    "problems": [
+      {
+        "note": "",
+        "position": 0,
+        "problem": {
+          "canonicalId": "atcoder:abc044_b",
+          "difficulty": "243",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "Beautiful Strings",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "atcoder",
+          "problemId": "abc044_b",
+          "problemKey": "abc044_b",
+          "tags": [],
+          "trainingSuitability": null,
+          "url": "https://atcoder.jp/contests/abc044/tasks/abc044_b"
+        },
+        "role": "Warmup",
+        "solutionNote": "基本的字符串检查",
+        "solved": true,
+        "solvedAt": 1795445433
+      },
+      {
+        "note": "",
+        "position": 1,
+        "problem": {
+          "canonicalId": "codeforces:272:A",
+          "difficulty": "1000",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "Dima and Friends",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "codeforces",
+          "problemId": "272A",
+          "problemKey": "272:A",
+          "tags": [
+            "implementation",
+            "math"
+          ],
+          "trainingSuitability": null,
+          "url": "https://codeforces.com/contest/272/problem/A"
+        },
+        "role": "Warmup",
+        "solutionNote": "状态模拟应该是，取余检查",
+        "solved": true,
+        "solvedAt": 1795446180
+      },
+      {
+        "note": "",
+        "position": 2,
+        "problem": {
+          "canonicalId": "codeforces:1221:A",
+          "difficulty": "1000",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "2048 Game",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "codeforces",
+          "problemId": "1221A",
+          "problemKey": "1221:A",
+          "tags": [
+            "brute force",
+            "greedy",
+            "math"
+          ],
+          "trainingSuitability": null,
+          "url": "https://codeforces.com/contest/1221/problem/A"
+        },
+        "role": "Stable",
+        "solutionNote": "应该是数个数？\n但是推测纯数数会tle\n\n对，就是模拟，不到100个数，不会爆炸",
+        "solved": true,
+        "solvedAt": 1795447355
+      },
+      {
+        "note": "",
+        "position": 3,
+        "problem": {
+          "canonicalId": "codeforces:1144:C",
+          "difficulty": "1000",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "Two Shuffled Sequences",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "codeforces",
+          "problemId": "1144C",
+          "problemKey": "1144:C",
+          "tags": [
+            "constructive algorithms",
+            "sortings"
+          ],
+          "trainingSuitability": null,
+          "url": "https://codeforces.com/contest/1144/problem/C"
+        },
+        "role": "Core",
+        "solutionNote": "注意读入\n以及1/2的问题",
+        "solved": true,
+        "solvedAt": 1795448517
+      },
+      {
+        "note": "",
+        "position": 4,
+        "problem": {
+          "canonicalId": "codeforces:1033:A",
+          "difficulty": "1000",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "King Escape",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "codeforces",
+          "problemId": "1033A",
+          "problemKey": "1033:A",
+          "tags": [
+            "dfs and similar",
+            "graphs",
+            "implementation"
+          ],
+          "trainingSuitability": null,
+          "url": "https://codeforces.com/contest/1033/problem/A"
+        },
+        "role": "Weakness",
+        "solutionNote": "",
+        "solved": false,
+        "solvedAt": null
+      },
+      {
+        "note": "",
+        "position": 5,
+        "problem": {
+          "canonicalId": "codeforces:1438:B",
+          "difficulty": "1000",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "Valerii Against Everyone",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "codeforces",
+          "problemId": "1438B",
+          "problemKey": "1438:B",
+          "tags": [
+            "constructive algorithms",
+            "data structures",
+            "greedy",
+            "sortings"
+          ],
+          "trainingSuitability": null,
+          "url": "https://codeforces.com/contest/1438/problem/B"
+        },
+        "role": "Observation",
+        "solutionNote": "",
+        "solved": false,
+        "solvedAt": null
+      },
+      {
+        "note": "",
+        "position": 6,
+        "problem": {
+          "canonicalId": "atcoder:abc209_c",
+          "difficulty": "264",
+          "implementationLoad": null,
+          "interactive": false,
+          "knowledgeDependency": null,
+          "name": "Not Equal",
+          "observationDependency": null,
+          "outputOnly": false,
+          "platform": "atcoder",
+          "problemId": "abc209_c",
+          "problemKey": "abc209_c",
+          "tags": [],
+          "trainingSuitability": null,
+          "url": "https://atcoder.jp/contests/abc209/tasks/abc209_c"
+        },
+        "role": "Stretch",
+        "solutionNote": "",
+        "solved": false,
+        "solvedAt": null
+      }
+    ],
+    "scheduledStartAt": null,
+    "startedAt": 1795444991,
+    "status": "finished",
+    "tagVisibility": "after_ac",
+    "targetSolveRateMax": 0.7,
+    "targetSolveRateMin": 0.5,
+    "title": "底线层题单 1123",
+    "totalPausedSeconds": 0
+  },
+  "schema": "com.ojinsight.vp-review",
+  "schemaVersion": 1,
+  "submissions": [
+    {
+      "platform": "atcoder",
+      "problemKey": "abc044_b",
+      "sourceUrl": "https://atcoder.jp/contests/abc044/submissions/81051800",
+      "submittedAt": 1795445433,
+      "verdict": "AC"
+    },
+    {
+      "platform": "codeforces",
+      "problemKey": "272:A",
+      "sourceUrl": "https://codeforces.com/contest/272/submission/399615785",
+      "submittedAt": 1795446180,
+      "verdict": "OK"
+    },
+    {
+      "platform": "codeforces",
+      "problemKey": "1221:A",
+      "sourceUrl": "https://codeforces.com/contest/1221/submission/399617763",
+      "submittedAt": 1795447355,
+      "verdict": "OK"
+    },
+    {
+      "platform": "codeforces",
+      "problemKey": "1144:C",
+      "sourceUrl": "https://codeforces.com/contest/1144/submission/399619760",
+      "submittedAt": 1795448517,
+      "verdict": "OK"
+    }
+  ]
+}
