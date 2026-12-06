@@ -5,13 +5,9 @@ using ull = unsigned long long;
 #define pb push_back
 void solve()
 {
-	int n = 11;
-	while (n--)
-	{
-		string s;
-		cin >> s;
-		cout << s.size();
-	}
+	int n, m;
+	cin >> n >> m;
+	cout << n << '/' << m << '=' << n / m << "......" << n % m;
 }
 
 int main()
