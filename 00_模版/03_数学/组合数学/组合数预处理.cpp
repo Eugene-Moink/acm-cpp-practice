@@ -13,23 +13,23 @@
   1. init_comb() 必须在处理查询前调用一次。
   2. MOD 必须是素数，否则费马小定理求逆元不成立。
   3. MAXN 要大于题目中最大的 n，否则数组越界。
-  4. 本文件 MOD 是 int，矩阵快速幂等模板是 ll，混用时注意统一类型。
+  4. MOD 与快速幂 / 逆元 / 矩阵快速幂模板统一使用 ll 类型；每份模板仍可独立粘贴。
 ===================================================== */
-const int MOD = 998244353;
+const ll MOD = 998244353;
 const int MAXN = 200005;
 
 ll fact[MAXN];
 ll inv_fact[MAXN];
 
-ll qpow(ll base, ll exp)
+ll qpow(ll base, ll exp, ll mod)
 {
-    ll res = 1;
-    base %= MOD;
+    ll res = 1 % mod;
+    base %= mod;
     while (exp > 0)
     {
         if (exp & 1)
-            res = res * base % MOD;
-        base = base * base % MOD;
+            res = res * base % mod;
+        base = base * base % mod;
         exp >>= 1;
     }
     return res;
@@ -43,7 +43,7 @@ void init_comb()
         fact[i] = fact[i - 1] * i % MOD;
     }
 
-    inv_fact[MAXN - 1] = qpow(fact[MAXN - 1], MOD - 2);
+    inv_fact[MAXN - 1] = qpow(fact[MAXN - 1], MOD - 2, MOD);
     for (int i = MAXN - 2; i >= 0; i--)
     {
         inv_fact[i] = inv_fact[i + 1] * (i + 1) % MOD;
@@ -67,9 +67,7 @@ ll A(int n, int m)
 void solve()
 {
     int n, m;
-    if (!(cin >> n >> m))
-        return;
-
+    cin >> n >> m;
     cout << C(n, m) << "\n";
 }
 

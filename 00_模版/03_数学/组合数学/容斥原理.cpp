@@ -7,7 +7,7 @@
  *   错排计数、多重集排列数。
  *
  * 【输入】
- *   n：条件个数 / 元素个数；k：给出的整数（可为负，内部取绝对值）。
+ *   n：正整数范围上界；k：正整数。
  *   primes：若干互不相同的素数；cnt：各部分重数，满足 sum(cnt) == n。
  *
  * 【输出】
@@ -31,7 +31,7 @@
  */
 
 const ll INF = 1e18;
-const int MOD = 998244353;
+const ll MOD = 998244353;
 
 /* ==================== 容斥骨架：二进制枚举 ==================== */
 
@@ -63,8 +63,6 @@ ll inclusion_exclusion_count(const vector<ll> &cnt)
 vector<ll> distinct_prime_factors(ll k)
 {
     vector<ll> p;
-    if (k < 0)
-        k = -k;
 
     for (ll d = 2; d * d <= k; d++)
     {
@@ -84,11 +82,7 @@ vector<ll> distinct_prime_factors(ll k)
 
 ll count_coprime(ll n, ll k)
 {
-    if (k < 0)
-        k = -k;
-    if (n <= 0)
-        return 0;
-    if (k <= 1)
+    if (k == 1)
         return n;
 
     vector<ll> p = distinct_prime_factors(k);
@@ -115,9 +109,6 @@ ll count_coprime(ll n, ll k)
 
 ll count_divisible_by_any(ll n, const vector<ll> &primes)
 {
-    if (n <= 0)
-        return 0;
-
     int w = (int)primes.size();
     ll res = 0;
 
@@ -143,7 +134,7 @@ ll count_divisible_by_any(ll n, const vector<ll> &primes)
 
 ll derange(int n)
 {
-    if (n <= 0)
+    if (n == 0)
         return 1;
     if (n == 1)
         return 0;
@@ -165,35 +156,35 @@ ll derange(int n)
 
 const int MAXN = 200005;
 
-ll iec_fact[MAXN];
-ll iec_inv_fact[MAXN];
+ll fact[MAXN];
+ll inv_fact[MAXN];
 
-ll iec_qpow(ll base, ll exp)
+ll qpow(ll base, ll exp, ll mod)
 {
-    ll res = 1;
-    base %= MOD;
+    ll res = 1 % mod;
+    base %= mod;
     while (exp > 0)
     {
         if (exp & 1)
-            res = res * base % MOD;
-        base = base * base % MOD;
+            res = res * base % mod;
+        base = base * base % mod;
         exp >>= 1;
     }
     return res;
 }
 
-void iec_init_fact()
+void init_fact()
 {
-    iec_fact[0] = 1;
+    fact[0] = 1;
     for (int i = 1; i < MAXN; i++)
     {
-        iec_fact[i] = iec_fact[i - 1] * i % MOD;
+        fact[i] = fact[i - 1] * i % MOD;
     }
 
-    iec_inv_fact[MAXN - 1] = iec_qpow(iec_fact[MAXN - 1], MOD - 2);
+    inv_fact[MAXN - 1] = qpow(fact[MAXN - 1], MOD - 2, MOD);
     for (int i = MAXN - 2; i >= 0; i--)
     {
-        iec_inv_fact[i] = iec_inv_fact[i + 1] * (i + 1) % MOD;
+        inv_fact[i] = inv_fact[i + 1] * (i + 1) % MOD;
     }
 }
 
@@ -203,17 +194,17 @@ ll multiset_perm(const vector<int> &cnt)
     for (int c : cnt)
         n += c;
 
-    ll res = iec_fact[n];
+    ll res = fact[n];
     for (int c : cnt)
     {
-        res = res * iec_inv_fact[c] % MOD;
+        res = res * inv_fact[c] % MOD;
     }
 
     return res;
 }
 
 /* ==================== 调用示例（贴进自己的 main） ====================
-    iec_init_fact();                  // 求多重集排列前必须先调用一次
+    init_fact();                      // 求多重集排列前必须先调用一次
 
     ll n, k;
     cin >> n >> k;

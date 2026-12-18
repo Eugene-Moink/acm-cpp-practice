@@ -7,13 +7,13 @@
  *         fifo_page_fault_count：请求页号序列 req 与缓存容量 cap；
  *         count_matched_pairs / is_bracket_sequence_valid：括号串 s。
  * 【输出】eval_rpn 返回表达式的值（ll，空串返回 0）；
- *         fifo_page_fault_count 返回缺页次数（ll）；count_matched_pairs 返回配对成功的括号对数
+ *         fifo_page_fault_count：页号非负、cap > 0，返回缺页次数（ll）；count_matched_pairs 返回配对成功的括号对数
  *         （ll，循环结束后残留的 depth 就是未匹配的左括号数）；is_bracket_sequence_valid 返回整个序列是否合法（bool）。
  * 【复杂度】eval_rpn 时间 O(串长)、空间 O(栈里同时存放的操作数)；
  *           页面置换时间 O(请求数)、空间 O(最大页号)；括号匹配时间 O(串长)，计数器版空间 O(1)、栈版空间 O(串长)。
  * 【易错提醒】1. 后缀表达式里先弹出的是右操作数：b 先弹、a 后弹，减法与除法必须算 a - b、a / b，写反结果就错；
  *             2. 读到 . / @ / # 这类结束符要立刻 break，不要丢给 stoll 去转换（会抛 invalid_argument 异常）；
- *             3. 栈空时 st.top() 是未定义行为：每个运算符要求栈里至少两个操作数，输入不保证合法时先判 st.size() >= 2；
+ *             3. 表达式必须合法：每个运算符前栈里至少有两个操作数，且最终恰有一个结果；
  *             4. 整数除法向零截断（-7 / 2 == -3、7 / -2 == -3），题目要向下取整得单独处理负数，除数为 0 也必须自己判；
  *             5. 定容缓存要「判满 -> 弹队首并置回 false -> 入队并置 true」，bool 数组漏置一次就会把驻留页当成缺页；
  *             6. 只有一种括号时计数器就够；括号类型多于一种、且要求交叉嵌套合法（如 ([)] 非法）时必须用栈，计数器会误判。
@@ -66,10 +66,6 @@ ll eval_rpn(const string &s)
         }
     }
 
-    if (st.empty())
-    {
-        return 0;
-    }
     return st.top();
 }
 
@@ -82,11 +78,6 @@ ll eval_rpn(const string &s)
 
 ll fifo_page_fault_count(const vector<int> &req, int cap)
 {
-    if (cap <= 0)
-    {
-        return (ll)req.size();
-    }
-
     int max_page = 0;
     for (int x : req)
     {

@@ -94,9 +94,7 @@ int dist(int u, int v)
 
 void solve()
 {
-    if (!(cin >> n >> q))
-        return;
-
+    cin >> n >> q;
     for (int i = 1; i <= n; i++)
         g[i].clear();
 

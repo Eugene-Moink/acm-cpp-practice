@@ -6,8 +6,8 @@
   2. pairwise_abs_sum：O(n log n) 求 Σ_{i<j} |a_i − a_j|。
 
 【输入】
-  min_abs_sum：数组 a（vector<ll>，可为负数，长度可奇可偶）。
-  pairwise_abs_sum：数组 a（vector<ll>）。
+  min_abs_sum：非空数组 a（vector<ll>，可为负数，长度可奇可偶）。
+  pairwise_abs_sum：非空数组 a（vector<ll>）。
 
 【输出】
   min_abs_sum：最小的 Σ|a_i − x|（ll）。
@@ -31,8 +31,6 @@
 ll min_abs_sum(vector<ll> a)
 {
     int n = (int)a.size();
-    if (n == 0)
-        return 0;
     sort(a.begin(), a.end());
     ll med = a[n / 2];
     ll sum = 0;

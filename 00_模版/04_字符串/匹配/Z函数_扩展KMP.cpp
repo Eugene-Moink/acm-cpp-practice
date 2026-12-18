@@ -54,9 +54,7 @@ vector<int> kmp_via_z(const string &s, const string &p)
 void solve()
 {
     string s, p;
-    if (!(cin >> s >> p))
-        return;
-
+    cin >> s >> p;
     vector<int> pos = kmp_via_z(s, p);
     cout << pos.size() << "\n";
     for (int x : pos)

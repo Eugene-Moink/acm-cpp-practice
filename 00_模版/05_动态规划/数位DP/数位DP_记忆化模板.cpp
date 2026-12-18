@@ -9,17 +9,17 @@
  * 【易错提醒】limit 表示当前位是否贴着上界（为真时不能取满 0..9，只能取到 digit[pos]）；
  *             lead 表示是否还在前导零（为真时这一位可以继续不放数字，且相邻位比较要跳过）；
  *             memo 只有在 !limit && !lead 时才可复用，贴着上界或仍在前导零时状态与具体上界有关，写进 memo 会污染后续询问；
- *             n 要用 long long，n <= 0 时必须特判返回 0（不能直接拿负数去拆位）；
+ *             n 用 long long 且 n >= 1；
  *             多询问时 memo 可以只清一次吗？不能，若条件与外部参数（如目标数位和）有关，每组参数都要重置。
  *
  * 多组数据：本模板每次 count_upto 前都会清空 memo，直接调用即可。
  */
 
-const int DIGIT_MAXLEN = 20;
+const int MAX_LEN = 20;
 
-int digit_buf[DIGIT_MAXLEN];
-ll memo_digit[DIGIT_MAXLEN][10][2][2];
-bool vis_digit[DIGIT_MAXLEN][10][2][2];
+int digit[MAX_LEN];
+ll memo[MAX_LEN][10][2][2];
+bool vis[MAX_LEN][10][2][2];
 
 /* 相邻两位不相等：prev_digit 是上一位数字，lead 为真时表示前面还没有数字 */
 ll dfs_digit(int pos, int prev_digit, bool limit, bool lead)
@@ -28,52 +28,47 @@ ll dfs_digit(int pos, int prev_digit, bool limit, bool lead)
     {
         return lead ? 0 : 1;
     }
-    if (!limit && !lead && vis_digit[pos][prev_digit][0][0])
+    if (!limit && !lead && vis[pos][prev_digit][0][0])
     {
-        return memo_digit[pos][prev_digit][0][0];
+        return memo[pos][prev_digit][0][0];
     }
 
-    int up = limit ? digit_buf[pos] : 9;
+    int up = limit ? digit[pos] : 9;
     ll res = 0;
 
     for (int d = 0; d <= up; d++)
     {
-        bool nxt_limit = limit && (d == up);
-        bool nxt_lead = lead && (d == 0);
+        bool next_limit = limit && (d == up);
+        bool next_lead = lead && (d == 0);
 
-        if (!nxt_lead && !lead && d == prev_digit)
+        if (!next_lead && !lead && d == prev_digit)
         {
             continue;
         }
-        res += dfs_digit(pos - 1, d, nxt_limit, nxt_lead);
+        res += dfs_digit(pos - 1, d, next_limit, next_lead);
     }
 
     if (!limit && !lead)
     {
-        vis_digit[pos][prev_digit][0][0] = true;
-        memo_digit[pos][prev_digit][0][0] = res;
+        vis[pos][prev_digit][0][0] = true;
+        memo[pos][prev_digit][0][0] = res;
     }
 
     return res;
 }
 
-/* 统计 [1, n] 内不含连续相同数字的数的个数；n <= 0 返回 0 */
+/* 统计 [1, n] 内不含连续相同数字的数的个数，要求 n >= 1 */
 ll count_upto(ll n)
 {
-    if (n <= 0)
-    {
-        return 0;
-    }
-
     int len = 0;
     while (n > 0)
     {
-        digit_buf[len++] = (int)(n % 10);
+        digit[len++] = (int)(n % 10);
         n /= 10;
     }
 
-    memset(vis_digit, 0, sizeof(vis_digit));
-    memset(memo_digit, 0, sizeof(memo_digit));
+    memset(vis, 0, sizeof(vis));
+    memset(memo, 0, sizeof(memo));
 
     return dfs_digit(len - 1, 0, true, true);
 }

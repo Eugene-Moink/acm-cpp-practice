@@ -10,45 +10,44 @@
 【复杂度】
   O(M log M)。
 【易错提醒】
-  1. 本文件内联了一份 DSU，与 01_数据结构/并查集/并查集_路径压缩.cpp 重复，一次只贴一个。
+  1. 本文件内联了并查集的全局数组与函数，保持单文件可复制；与并查集模板逻辑重复。
   2. 边表要按边权升序排序；判环靠并查集，无向边只需存一条。
   3. 选够 n − 1 条边即为最小生成树，不足说明图不连通。
   4. 边权与累加结果都必须用 ll。
   5. 多组数据：在 main 里取消 // cin >> T; 的注释。
 ===================================================== */
 
-struct DSU
+vector<int> fa;
+
+void dsu_init(int n)
 {
-    vector<int> fa;
-
-    DSU(int n = 0) { init(n); }
-
-    void init(int n)
+    fa.resize(n + 1);
+    for (int i = 1; i <= n; i++)
     {
-        fa.resize(n + 1);
-        for (int i = 1; i <= n; i++)
-            fa[i] = i;
+        fa[i] = i;
     }
+}
 
-    int find(int x)
+int find_root(int x)
+{
+    if (fa[x] == x)
     {
-        if (fa[x] == x)
-            return x;
-        return fa[x] = find(fa[x]);
+        return x;
     }
+    return fa[x] = find_root(fa[x]);
+}
 
-    void merge(int x, int y)
+bool merge_set(int x, int y)
+{
+    int fx = find_root(x);
+    int fy = find_root(y);
+    if (fx == fy)
     {
-        int fx = find(x), fy = find(y);
-        if (fx != fy)
-            fa[fx] = fy;
+        return false;
     }
-
-    bool isSame(int x, int y)
-    {
-        return find(x) == find(y);
-    }
-};
+    fa[fx] = fy;
+    return true;
+}
 
 struct Edge
 {
@@ -60,16 +59,15 @@ struct Edge
 ll kruskal(int n, vector<Edge> &edges)
 {
     sort(edges.begin(), edges.end());
-    DSU dsu(n);
+    dsu_init(n);
 
     ll ans = 0;
     int cnt = 0;
 
     for (const auto &e : edges)
     {
-        if (!dsu.isSame(e.u, e.v))
+        if (merge_set(e.u, e.v))
         {
-            dsu.merge(e.u, e.v);
             ans += e.w;
             cnt++;
             if (cnt == n - 1)
@@ -85,9 +83,7 @@ ll kruskal(int n, vector<Edge> &edges)
 void solve()
 {
     int n, m;
-    if (!(cin >> n >> m))
-        return;
-
+    cin >> n >> m;
     vector<Edge> edges(m);
     for (int i = 0; i < m; i++)
     {

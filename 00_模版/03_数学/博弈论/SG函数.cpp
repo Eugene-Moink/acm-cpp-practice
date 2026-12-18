@@ -42,9 +42,7 @@ void calc_sg(int n, const vector<int> &move)
 void solve()
 {
     int n, k;
-    if (!(cin >> n >> k))
-        return;
-
+    cin >> n >> k;
     vector<int> move(k);
     for (int i = 0; i < k; i++)
         cin >> move[i];

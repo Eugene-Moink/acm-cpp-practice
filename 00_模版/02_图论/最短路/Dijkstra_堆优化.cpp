@@ -21,9 +21,7 @@ const ll INF = 1e18;
 void solve()
 {
     int n, m;
-    if (!(cin >> n >> m))
-        return;
-
+    cin >> n >> m;
     vector<vector<pair<int, ll>>> g(n + 1);
     for (int i = 0; i < m; i++)
     {

@@ -4,7 +4,7 @@
 【用途】
   求 base^exp mod mod；也是费马小定理求逆元的基础。
 【输入】
-  base, exp, mod (ll)。
+  base、exp >= 0、mod > 0（ll）。
 【输出】
   ll，base^exp % mod。
 【复杂度】

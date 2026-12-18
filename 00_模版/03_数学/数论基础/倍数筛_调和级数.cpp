@@ -6,7 +6,7 @@
   派生用法：① 求「最多取 k 个数时的最大公因数」；② 统计每个数的因子出现次数；
             ③ 求区间内某数的倍数个数；④ 配合容斥求「gcd 恰好为 d」的配对/子集数。
 【输入】
-  a：整数数组；V：值域上界（一般取 max(a)，不要用 n 代替）。
+  a：值在 [1, V] 内的整数数组；V：值域上界（一般取 max(a)，不要用 n 代替）。
   freq：也可以直接传频率数组（元素值域很小时更省一次遍历）。
 【输出】
   multiple_count：cnt[1..V]，cnt[d] 是 d 的倍数的出现次数。
@@ -18,17 +18,14 @@
   2. 内层从 m = d 开始（不能从 2d 开始），否则漏掉 d 自身这个倍数。
   3. Σ_{d=1..V} V/d ≈ V ln V；V = 1e7 时约 1.6e8 次加法，注意时限与常数。
   4. cnt[d] 是「是 d 的倍数」的个数，不是「gcd 恰好为 d」；要恰好为 d 必须从大到小减掉 cnt[2d]、cnt[3d]…
-  5. 值可能为 0 或负数：0 是所有数的倍数、负数只取绝对值，题意不保证时先过滤。
+  5. 输入元素要求在 [1, V] 内。
 ===================================================== */
 vector<int> multiple_count(const vector<int> &a, int V)
 {
     vector<int> freq(V + 1, 0);
     for (int x : a)
     {
-        if (x >= 1 && x <= V)
-        {
-            freq[x]++;
-        }
+        freq[x]++;
     }
 
     vector<int> cnt(V + 1, 0);
@@ -51,10 +48,7 @@ vector<int> max_divisor_for_k(const vector<int> &a, int V)
     vector<int> freq(V + 1, 0);
     for (int x : a)
     {
-        if (x >= 1 && x <= V)
-        {
-            freq[x]++;
-        }
+        freq[x]++;
     }
 
     vector<int> cnt(V + 1, 0);

@@ -61,9 +61,7 @@ vector<int> kmp(const string &s, const string &p)
 void solve()
 {
     string s, p;
-    if (!(cin >> s >> p))
-        return;
-
+    cin >> s >> p;
     vector<int> pos = kmp(s, p);
     cout << pos.size() << "\n";
     for (int x : pos)

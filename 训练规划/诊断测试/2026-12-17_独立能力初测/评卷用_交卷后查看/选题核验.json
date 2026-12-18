@@ -1,0 +1,103 @@
+{
+  "selected_at": "2026-12-17T17:27:13.008221+08:00",
+  "account": "Morgann",
+  "official_current_rating": 792,
+  "recent_rated_performance": [
+    1019,
+    1002,
+    831
+  ],
+  "official_history_count": 30,
+  "indexed_submissions": 402,
+  "indexed_unique_problem_ids": 244,
+  "latest_indexed_submission": "2026-12-08T20:47:17+08:00",
+  "coverage_note": "AtCoder Problems third-party index lags: latest indexed submissions are through ABC447 although official history includes ABC488. Candidate IDs are absent from indexed records and repository filenames; self-report any familiar problem and replace it.",
+  "difficulty_source": "AtCoder Problems problem-models.json; unofficial estimate, hidden from candidate.",
+  "problems": [
+    {
+      "letter": "A",
+      "problem_id": "abc136_c",
+      "name": "Build Stairs",
+      "estimated_difficulty": 295,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc136/tasks/abc136_c?lang=en",
+      "attempted_in_index": false,
+      "samples": 4
+    },
+    {
+      "letter": "B",
+      "problem_id": "abc120_c",
+      "name": "Unification",
+      "estimated_difficulty": 372,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc120/tasks/abc120_c?lang=en",
+      "attempted_in_index": false,
+      "samples": 3
+    },
+    {
+      "letter": "C",
+      "problem_id": "abc173_c",
+      "name": "H and V",
+      "estimated_difficulty": 653,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc173/tasks/abc173_c?lang=en",
+      "attempted_in_index": false,
+      "samples": 4
+    },
+    {
+      "letter": "D",
+      "problem_id": "abc168_d",
+      "name": ".. (Double Dots)",
+      "estimated_difficulty": 804,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc168/tasks/abc168_d?lang=en",
+      "attempted_in_index": false,
+      "samples": 2
+    },
+    {
+      "letter": "E",
+      "problem_id": "abc153_e",
+      "name": "Crested Ibis vs Monster",
+      "estimated_difficulty": 1015,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc153/tasks/abc153_e?lang=en",
+      "attempted_in_index": false,
+      "samples": 3
+    },
+    {
+      "letter": "F",
+      "problem_id": "abc126_d",
+      "name": "Even Relation",
+      "estimated_difficulty": 1279,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc126/tasks/abc126_d?lang=en",
+      "attempted_in_index": false,
+      "samples": 2
+    },
+    {
+      "letter": "G",
+      "problem_id": "abc120_d",
+      "name": "Decayed Bridges",
+      "estimated_difficulty": 1355,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc120/tasks/abc120_d?lang=en",
+      "attempted_in_index": false,
+      "samples": 3
+    },
+    {
+      "letter": "H",
+      "problem_id": "abc155_e",
+      "name": "Payment",
+      "estimated_difficulty": 1569,
+      "points": null,
+      "url": "https://atcoder.jp/contests/abc155/tasks/abc155_e?lang=en",
+      "attempted_in_index": false,
+      "samples": 3
+    }
+  ],
+  "limits": [
+    "Estimates may change and are not official AtCoder ratings.",
+    "One task per tier is not enough to infer stable rating.",
+    "Untested topics remain unknown; non-attempts and prerequisites must be separated."
+  ]
+}

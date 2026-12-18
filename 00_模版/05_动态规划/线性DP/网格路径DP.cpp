@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 网格路径 DP（只能向右 / 向下移动）
  *
  * 【用途】在 n 行 m 列的网格上，求从左上角 (0,0) 走到右下角 (n-1,m-1) 的路径方案数（'.' 可走、'#' 障碍），
@@ -17,12 +17,10 @@
  * 多组数据：dp 数组在函数内新建，无需手动清空。
  */
 
-const int MOD = 998244353;
+const ll MOD = 998244353;
 
 ll grid_paths(int n, int m, const vector<string> &g)
 {
-    if (n <= 0 || m <= 0)
-        return 0;
     if (g[0][0] == '#' || g[n - 1][m - 1] == '#')
         return 0;
 
@@ -66,9 +64,6 @@ const ll INF = 1e18;
 
 ll grid_min_sum(int n, int m, const vector<vector<ll>> &a)
 {
-    if (n <= 0 || m <= 0)
-        return 0;
-
     vector<vector<ll>> dp(n, vector<ll>(m, INF));
     dp[0][0] = a[0][0];
 

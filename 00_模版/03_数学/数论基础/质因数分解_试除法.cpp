@@ -36,9 +36,7 @@ vector<ll> get_prime_factors(ll n)
 void solve()
 {
     ll n;
-    if (!(cin >> n))
-        return;
-
+    cin >> n;
     vector<ll> ans = get_prime_factors(n);
 
     for (ll x : ans)

@@ -6,26 +6,25 @@
 【输入】
   n (ll) 用于单点求值；sieve_phi(n) 用于筛表。
 【输出】
-  ll（单点）；全局 phi[]、is_prime[]、primes[]。
+  ll（单点）；全局 phi、is_prime、primes 向量。
 【复杂度】
   单点 O(√n)；筛法 O(n)。
 【易错提醒】
-  1. 每轮 sieve_phi 会重置 primes，但 is_prime 与 phi 是定长全局数组，n 不能超过 MAXN - 1。
+  1. 输入 n >= 1；每轮 sieve_phi 会重置 primes、is_prime、phi。
   2. φ(1) = 1，不要漏。
   3. 单点公式必须写成 res = res / p * (p - 1)（先整除后乘），浮点版本会丢精度。
   4. 需要多次单点查询时用筛表，不要反复调用 get_phi。
 ===================================================== */
-const int MAXN = 1000005;
-
 vector<int> primes;
-bool is_prime[MAXN];
-int phi[MAXN];
+vector<bool> is_prime;
+vector<int> phi;
 
 void sieve_phi(int n)
 {
-    fill(is_prime, is_prime + n + 1, true);
-    is_prime[0] = is_prime[1] = false;
     primes.clear();
+    is_prime.assign(n + 1, true);
+    phi.assign(n + 1, 0);
+    is_prime[0] = is_prime[1] = false;
     phi[1] = 1;
 
     for (int i = 2; i <= n; i++)
@@ -72,8 +71,6 @@ ll get_phi(ll n)
 void solve()
 {
     ll n;
-    if (!(cin >> n))
-        return;
-
+    cin >> n;
     cout << get_phi(n) << "\n";
 }

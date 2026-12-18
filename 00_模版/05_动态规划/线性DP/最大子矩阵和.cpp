@@ -18,11 +18,6 @@
 
 ll max_submatrix_sum(int n, int m, const vector<vector<ll>> &a)
 {
-    if (n <= 0 || m <= 0)
-    {
-        return 0;
-    }
-
     ll best = LLONG_MIN;
 
     for (int top = 0; top < n; top++)
@@ -59,11 +54,6 @@ ll max_submatrix_sum(int n, int m, const vector<vector<ll>> &a)
 
 ll max_submatrix_sum_prefix(int n, int m, const vector<vector<ll>> &a)
 {
-    if (n <= 0 || m <= 0)
-    {
-        return 0;
-    }
-
     vector<vector<ll>> pre(n + 1, vector<ll>(m, 0));
     for (int i = 0; i < n; i++)
     {

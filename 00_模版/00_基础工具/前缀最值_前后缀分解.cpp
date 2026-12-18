@@ -21,7 +21,7 @@
 
 【易错提醒】
   1. 前缀数组长度开 n，后缀数组长度开 n；访问 suf[i + 1] 时 i 最大只能到 n - 2。
-  2. 空数组要在函数开头 return {}，否则 a[0] 越界。
+  2. 输入数组长度至少为 1。
   3. n == 1 时不存在合法分割点，循环区间 [0, n - 2] 为空是正确行为。
   4. 前缀和后缀的初值都取 a[0] / a[n - 1]，不要取 0 或 -INF，否则会被元素本身的符号污染。
   5. left_ans / right_ans 返回 ll，比较前统一用 ll，避免 int 与 ll 混用溢出或类型提升意外。
@@ -35,8 +35,6 @@ const ll INF = 1e18;
 vector<ll> build_pref_max(const vector<ll> &a)
 {
     int n = (int)a.size();
-    if (n == 0)
-        return {};
     vector<ll> pref(n);
     pref[0] = a[0];
     for (int i = 1; i < n; i++)
@@ -49,8 +47,6 @@ vector<ll> build_pref_max(const vector<ll> &a)
 vector<ll> build_pref_min(const vector<ll> &a)
 {
     int n = (int)a.size();
-    if (n == 0)
-        return {};
     vector<ll> pref(n);
     pref[0] = a[0];
     for (int i = 1; i < n; i++)
@@ -65,8 +61,6 @@ vector<ll> build_pref_min(const vector<ll> &a)
 vector<ll> build_suf_max(const vector<ll> &a)
 {
     int n = (int)a.size();
-    if (n == 0)
-        return {};
     vector<ll> suf(n);
     suf[n - 1] = a[n - 1];
     for (int i = n - 2; i >= 0; i--)
@@ -79,8 +73,6 @@ vector<ll> build_suf_max(const vector<ll> &a)
 vector<ll> build_suf_min(const vector<ll> &a)
 {
     int n = (int)a.size();
-    if (n == 0)
-        return {};
     vector<ll> suf(n);
     suf[n - 1] = a[n - 1];
     for (int i = n - 2; i >= 0; i--)

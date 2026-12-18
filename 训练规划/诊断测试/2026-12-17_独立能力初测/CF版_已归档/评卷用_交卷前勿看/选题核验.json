@@ -1,0 +1,145 @@
+{
+  "selection_checked_at": "2026-12-17T16:05:23.661425+08:00",
+  "cf_handle": "X_moink",
+  "cf_submissions_checked": 768,
+  "cf_submissions_returned_less_than_requested_cap": true,
+  "problem_metadata_source": "https://codeforces.com/api/problemset.problems",
+  "submission_source": "https://codeforces.com/api/user.status?handle=X_moink&from=1&count=10000",
+  "statement_source_note": "CF 原题匿名请求403；逐题核对洛谷转载的英文原题、输入输出、样例与vjudge原题链接，不将洛谷颜色换算为CF rating。",
+  "luogu_cross_check": {
+    "passed_count": 515,
+    "candidate_matches": []
+  },
+  "problems": [
+    {
+      "letter": "A",
+      "id": "1883B",
+      "name": "Chemistry",
+      "rating": 900,
+      "tags": [
+        "strings"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1883/B",
+      "mirror": "https://www.luogu.com.cn/problem/CF1883B",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "B",
+      "id": "1840C",
+      "name": "Ski Resort",
+      "rating": 1000,
+      "tags": [
+        "combinatorics",
+        "math",
+        "two pointers"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1840/C",
+      "mirror": "https://www.luogu.com.cn/problem/CF1840C",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "C",
+      "id": "1899C",
+      "name": "Yarik and Array",
+      "rating": 1100,
+      "tags": [
+        "dp",
+        "greedy",
+        "two pointers"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1899/C",
+      "mirror": "https://www.luogu.com.cn/problem/CF1899C",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "D",
+      "id": "1843D",
+      "name": "Apple Tree",
+      "rating": 1200,
+      "tags": [
+        "combinatorics",
+        "dfs and similar",
+        "dp",
+        "math",
+        "trees"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1843/D",
+      "mirror": "https://www.luogu.com.cn/problem/CF1843D",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "E",
+      "id": "1873F",
+      "name": "Money Trees",
+      "rating": 1300,
+      "tags": [
+        "binary search",
+        "greedy",
+        "math",
+        "two pointers"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1873/F",
+      "mirror": "https://www.luogu.com.cn/problem/CF1873F",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "F",
+      "id": "1901C",
+      "name": "Add, Divide and Floor",
+      "rating": 1400,
+      "tags": [
+        "constructive algorithms",
+        "greedy",
+        "math"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1901/C",
+      "mirror": "https://www.luogu.com.cn/problem/CF1901C",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "G",
+      "id": "1915F",
+      "name": "Greetings",
+      "rating": 1500,
+      "tags": [
+        "data structures",
+        "divide and conquer",
+        "sortings"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1915/F",
+      "mirror": "https://www.luogu.com.cn/problem/CF1915F",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    },
+    {
+      "letter": "H",
+      "id": "1730B",
+      "name": "Meeting on the Line",
+      "rating": 1600,
+      "tags": [
+        "binary search",
+        "geometry",
+        "greedy",
+        "implementation",
+        "math",
+        "ternary search"
+      ],
+      "url": "https://codeforces.com/problemset/problem/1730/B",
+      "mirror": "https://www.luogu.com.cn/problem/CF1730B",
+      "previous_cf_submission": false,
+      "statement_checked": true
+    }
+  ],
+  "assessment_limits": [
+    "无公开提交不证明未见；阅读后仍需受测者申报熟题。",
+    "每档只有一道题，单卷不足以给出稳定rating估计。",
+    "不把未尝试和先修缺口计为思维能力失败。",
+    "本卷未完整覆盖最短路、并查集、背包等专题。"
+  ]
+}

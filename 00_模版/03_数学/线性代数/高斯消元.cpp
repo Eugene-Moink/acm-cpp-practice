@@ -22,9 +22,7 @@ const double EPS = 1e-9;
 void solve()
 {
     int n;
-    if (!(cin >> n))
-        return;
-
+    cin >> n;
     vector<vector<double>> a(n, vector<double>(n + 1));
     for (int i = 0; i < n; i++)
         for (int j = 0; j <= n; j++)

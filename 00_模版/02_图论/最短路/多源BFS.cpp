@@ -74,9 +74,7 @@ vector<vector<int>> multi_source_bfs(int H, int W, const vector<string> &grid, c
 void solve()
 {
     int H, W;
-    if (!(cin >> H >> W))
-        return;
-
+    cin >> H >> W;
     vector<string> grid(H);
     for (int i = 0; i < H; ++i)
         cin >> grid[i];

@@ -4,8 +4,8 @@
 【用途】
   把 floor(k / i) 相同的连续下标合成一段；示例求 sum_{i=1..n}(k % i)。
 【输入】
-  quotient_blocks：非负整数 k、正整数 limit，回调接收区间 [l, r] 和商 q。
-  sum_remainders：非负整数 n、k。
+  quotient_blocks：正整数 k、limit，回调接收区间 [l, r] 和商 q。
+  sum_remainders：正整数 n、非负整数 k。
 【输出】
   quotient_blocks：依次处理 1 <= i <= min(k, limit) 的所有非零商区间。
   sum_remainders：余数和，以 __int128 返回。
@@ -19,11 +19,6 @@
 template <class F>
 void quotient_blocks(ll k, ll limit, F process)
 {
-    if (k <= 0 || limit <= 0)
-    {
-        return;
-    }
-
     ll l = 1;
     while (l <= k && l <= limit)
     {

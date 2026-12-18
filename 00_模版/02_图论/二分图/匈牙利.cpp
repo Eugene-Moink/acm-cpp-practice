@@ -20,9 +20,7 @@
 void solve()
 {
     int n, m, e;
-    if (!(cin >> n >> m >> e))
-        return;
-
+    cin >> n >> m >> e;
     vector<vector<int>> g(n + 1);
     for (int i = 0; i < e; i++)
     {

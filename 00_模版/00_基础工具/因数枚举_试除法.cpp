@@ -21,7 +21,7 @@
   1. 循环条件用 i <= n / i，绝对不要写 i * i <= n：n 接近 9.2e18 时 i * i 会溢出成负数，导致死循环。
   2. 成对枚举时必须判 i != n / i，否则完全平方数会把平方根压进两次。
   3. n == 1 时循环一次都不进，直接压入 1，返回 {1}。
-  4. n <= 0 直接返回空数组，不要进入 while 或除零。
+  4. 输入 n、k 均为正整数。
   5. 最后统一 sort：先 push 小因数、后 push 大因数，得到的顺序是「小半段升序 + 大半段降序」，不 sort 会错。
   6. 判断「是否存在 <= k 的因数」时，枚举到 min(k, n / i) 即可提前结束，不要白跑满 √n。
   7. 这里返回的是全部因数（可重复质因子请用质因数分解模板）；n 为 1e18 时因数个数最多约 1e5，注意别在循环里做 O(n) 操作。
@@ -32,8 +32,6 @@
 vector<ll> get_divisors(ll n)
 {
     vector<ll> divs;
-    if (n <= 0)
-        return divs;
     for (ll i = 1; i <= n / i; i++)
     {
         if (n % i == 0)
@@ -51,8 +49,6 @@ vector<ll> get_divisors(ll n)
 
 bool has_divisor_at_most(ll n, ll k)
 {
-    if (n <= 0 || k <= 0)
-        return false;
     for (ll i = 1; i <= k && i <= n / i; i++)
     {
         if (n % i == 0)
@@ -63,8 +59,6 @@ bool has_divisor_at_most(ll n, ll k)
 
 bool has_divisor_at_least(ll n, ll k)
 {
-    if (n <= 0 || k <= 0 || k > n)
-        return false;
     for (ll i = 1; i <= n / i; i++)
     {
         if (n % i == 0)

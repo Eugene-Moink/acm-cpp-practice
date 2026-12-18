@@ -7,7 +7,7 @@
   典型用法：DSU 缩点后把每个连通块大小当物品做可行性背包（洛谷 P2170）、
             多重背包的二进制拆分后做 0/1 背包、求最接近某个值的可达和。
 【输入】
-  weights：每个物品的重量（0/1 背包语义，每件只用一次）；V：答案关心的最大容量。
+  weights：每个物品的重量（0 <= w < BITSET_MAXV，每件只用一次）；V：答案关心的最大容量。
 【输出】
   subset_sum 返回 bitset，第 j 位为 1 表示能凑出和 j；
   closest_subset_sum 返回 ≤ target 的最大可达和（凑不出返回 0）。
@@ -30,10 +30,7 @@ bitset<BITSET_MAXV> subset_sum(const vector<int> &weights)
     dp[0] = 1;
     for (int w : weights)
     {
-        if (w >= 0 && w < BITSET_MAXV)
-        {
-            dp |= (dp << w);
-        }
+        dp |= (dp << w);
     }
     return dp;
 }

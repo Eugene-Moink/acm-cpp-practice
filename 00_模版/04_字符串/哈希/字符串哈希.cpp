@@ -46,9 +46,7 @@ ll get_hash(int l, int r)
 void solve()
 {
     string s;
-    if (!(cin >> s))
-        return;
-
+    cin >> s;
     init_hash(s);
 
     int q;

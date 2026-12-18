@@ -27,7 +27,7 @@
  */
 
 const ll INF = 1e18;
-const int MOD = 998244353;
+const ll MOD = 998244353;
 
 bool crt_exgcd(ll a, ll b, ll &x, ll &y)
 {
@@ -47,10 +47,6 @@ ll crt_inv(ll a, ll mod)
 {
     ll x = 0, y = 0;
     crt_exgcd(a, mod, x, y);
-    if (mod < 0)
-        mod = -mod;
-    if (mod == 0)
-        return 0;
     x %= mod;
     if (x < 0)
         x += mod;
@@ -85,7 +81,7 @@ ll crt(const vector<ll> &r, const vector<ll> &m)
             return -1;
 
         ll inv = crt_inv(mod / g, mi / g);
-        ll k = (t / g) % (mi / g);
+        ll k = (t / g) % (mi / g) * inv % (mi / g);
         res = res + mod * k;
         mod = mod / g * mi;
         res %= mod;
@@ -124,13 +120,6 @@ bool excrt(const vector<ll> &r, const vector<ll> &m, ll &res, ll &lcm_out)
             x = -x;
             y = -y;
         }
-        if (g == 0)
-        {
-            res = 0;
-            lcm_out = 0;
-            return false;
-        }
-
         ll diff = ri - rem;
         if (diff % g != 0)
         {

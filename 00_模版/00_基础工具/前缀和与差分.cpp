@@ -19,7 +19,7 @@
   4. 二维前缀和公式符号：+ 上 + 左 - 左上，别抄错。
   5. 区间一律是闭区间 [l, r]。
   6. 同余前缀和：sum(l..r) % k == 0 ⟺ pref[r] % k == pref[l-1] % k；
-     计数桶必须先令 cnt[0] = 1，负数取模用 (x % k + k) % k 归正。
+  同余计数函数的 k 为正整数；计数桶先令 cnt[0] = 1，负数取模用 (x % k + k) % k 归正。
   7. 前缀和 + 哈希表只能统计「和为定值」的子段；有负数时不能用双指针 / 滑窗代替。
 ===================================================== */
 void solve()
@@ -133,10 +133,6 @@ void solve()
  * ================================================================= */
 ll count_subarrays_divisible_by_k(const vector<ll> &a, ll k)
 {
-    if (k == 0)
-    {
-        return 0;
-    }
     unordered_map<ll, ll> cnt;
     cnt[0] = 1;                          // 空前缀，等价于「从第 1 个元素开始的子段」
     ll sum = 0, ans = 0;
@@ -151,10 +147,6 @@ ll count_subarrays_divisible_by_k(const vector<ll> &a, ll k)
 
 ll longest_subarray_divisible_by_k(const vector<ll> &a, ll k)
 {
-    if (k == 0)
-    {
-        return 0;
-    }
     unordered_map<ll, ll> first;
     first[0] = 0;                        // 前缀下标 0（空前缀）在位置 0
     ll sum = 0, ans = 0;

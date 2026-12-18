@@ -22,9 +22,7 @@ const ll INF = 1e18;
 void solve()
 {
     int n, m;
-    if (!(cin >> n >> m))
-        return;
-
+    cin >> n >> m;
     vector<vector<ll>> g(n + 1, vector<ll>(n + 1, INF));
     for (int i = 1; i <= n; i++)
         g[i][i] = 0;

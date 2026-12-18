@@ -78,9 +78,6 @@ ll max_net_profit(const vector<ll> &v, int k, vector<ll> &chosen)
 {
     chosen.clear();
     int n = (int)v.size();
-    if (k <= 0 || n == 0)
-        return 0;
-
     priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<pair<ll, int>>> pq;
     for (int i = 0; i < n; i++)
     {

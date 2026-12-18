@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 01 背包（每件物品最多选一次）
  *
  * 【用途】在容量 V 的背包中挑选若干物品，每件物品重量 w[i] 价值 v[i]，求最大总价值；
@@ -56,7 +56,7 @@ ll knapsack01_exact(int V, const vector<int> &w, const vector<ll> &v)
 
 /* ==================== 求方案数（下标从 1 开始读入的等价形式 dp[j] += dp[j - w[i]]） ==================== */
 
-const int MOD = 998244353;
+const ll MOD = 998244353;
 
 ll knapsack01_count(int V, const vector<int> &w)
 {

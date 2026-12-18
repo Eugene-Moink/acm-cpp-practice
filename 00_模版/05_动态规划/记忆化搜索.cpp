@@ -4,11 +4,11 @@
  * 【用途】把「递归 + 重叠子问题」用缓存加速：算过的状态直接查表，不再重复递归。
  *         示例一（数组型）：数的划分，f(n, k) = 把 n 拆成 k 个正整数之和的方案数（不计顺序）；
  *         示例二（map 型）：整除降数，f(n) = 每次把 n 整除 2 或整除 3，变成不超过 1 的最少次数，n 可以到 1e18。
- * 【输入】partition_count 传入 n、k（要求 0 <= n < PART_N、0 <= k < PART_K）；min_step_count 传入 n（ll，任意大）
+ * 【输入】partition_count 传入 n、k（0 <= n < PART_N、0 <= k < PART_K）；min_step_count 传入 n >= 0（ll）
  * 【输出】方案数 / 最少次数（ll）
  * 【复杂度】状态数乘单状态转移代价；数组版 O(n * k) 状态、转移 O(1)；
  *           map 版可达状态只有 O(log^2 n) 个，每个状态一次 O(log(状态数)) 的查找
- * 【易错提醒】1. -1 作哨兵时状态本身不能取到 -1：本模板 f 的取值都是非负整数才安全，有合法 -1 时改用 vis 数组标记；
+ * 【易错提醒】1. partition_count 的 n、k 必须在数组范围内；-1 作哨兵时状态本身不能取到 -1，有合法 -1 时改用 vis 数组标记；
  *             2. 数的划分 f(0, 0) = 1 是递推边界，而 k <= 0、k > n 时要返回 0，两个边界判断的先后顺序不能反；
  *             3. map 版常数远大于数组：状态能开数组就别用 map，unordered_map 版本还多一次哈希与可能的重哈希；
  *             4. 递归层数深时会爆栈（例如一维状态 n = 1e5 的写法），改写成递推，或编译时用 -Wl,--stack=... 加大栈；
@@ -48,11 +48,6 @@ ll dfs(int n, int k)
 ll partition_count(int n, int k)
 {
     memset(memo, -1, sizeof(memo));
-
-    if (n < 0 || k < 0)
-    {
-        return 0;
-    }
     return dfs(n, k);
 }
 
@@ -81,11 +76,6 @@ ll dfs_map(ll n)
 ll min_step_count(ll n)
 {
     memo_map.clear();
-
-    if (n < 0)
-    {
-        return 0;
-    }
     return dfs_map(n);
 }
 

@@ -60,6 +60,7 @@ ll interval_dp(int n, const vector<ll> &a, const function<ll(int, int, int)> &co
 /* 自底向上版：按区间长度从小到大推，避免递归开销 */
 ll interval_dp_bottomup(int n, const vector<ll> &a, const function<ll(int, int, int)> &cost)
 {
+    (void)a;
     vector<vector<ll>> dp(n + 2, vector<ll>(n + 2, 0));
 
     for (int len = 2; len <= n; len++)

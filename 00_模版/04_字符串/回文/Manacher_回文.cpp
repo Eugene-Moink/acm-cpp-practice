@@ -65,8 +65,6 @@ int longest_palindrome(const string &s)
 void solve()
 {
     string s;
-    if (!(cin >> s))
-        return;
-
+    cin >> s;
     cout << longest_palindrome(s) << "\n";
 }

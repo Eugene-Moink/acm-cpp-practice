@@ -75,8 +75,6 @@ void init_inv()
 void solve()
 {
     ll a;
-    if (!(cin >> a))
-        return;
-
+    cin >> a;
     cout << inv_fermat(a) << "\n";
 }
